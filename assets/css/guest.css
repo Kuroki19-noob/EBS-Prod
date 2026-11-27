@@ -1,0 +1,73 @@
+
+/* GENERAL RESET */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: transparent;
+}
+
+nav {
+    padding: 15px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* NAVIGATION */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Right-side navigation */
+nav ul.right-side {
+    padding-right: 10px;
+    margin-left: auto;
+}
+
+nav ul.left-side {
+    padding-left: 10px;
+    margin-right: auto;
+}
+
+li {
+    font-family: 'poppins',sans-serif;
+    list-style: none;
+}
+
+/* NAVIGATION LINKS */
+a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    
+}

@@ -1,19 +1,38 @@
 // Navigation links for each role (the only place links are written)
-const NAV_LINKS = {
-  user: [
-    { label: "Home", href: "/user/dashboard" },
-    { label: "Borrow", href: "/user/borrow/" },
-    { label: "Borrowed", href: "/user/borrowed/" },
-    { label: "Reports", href: "/user/reports/" },
-  ],
-  admin: [
-    { label: "Home", href: "/admin/dashboard" },
-    { label: "Equipment ", href: "/admin/equipments/" },
-    { label: "Inventory ", href: "/admin/inventory/" },
-    { label: "Reports", href: "/admin/reports/" },
-    { label: "User", href: "/admin/user-data/" },
-  ],
+const NAV = {
+  user: {
+    home: "/user/dashboard",
+    links: [
+      { label: "Borrow", item: "/user/borrow/" },
+      { label: "Borrowed", item: "/user/borrowed/" },
+      { label: "Reports", item: "/user/reports/" },
+    ],
+  },
+  admin: {
+    home: "/admin/dashboard",
+    links: [
+      { label: "Equipment", item: "/admin/equipments/" },
+      { label: "Inventory", item: "/admin/inventory/" },
+      { label: "Reports", item: "/admin/reports/" },
+      { label: "User", item: "/admin/user-data/" },
+    ],
+  },
+  guest: {
+    home: "/guest/dashboard",
+    links: [
+      { label: "Purpose", item: "/guest/purpose/" },
+      { label: "Creator", item: "/guest/creator/" }, // was labelled "Reports"
+      { label: "About", item: "/guest/about/" },     // was labelled "User"
+    ],
+    cta: { label: "Login", item: "/login" },
+  },
 };
+
+const container = document.getElementById("nav-container");
+console.log("renderNav:", window.location.pathname, container); 
+
+const logo = '<span class="highlight">K</span>ari<span class="highlight">E</span>quip';
+
 
 // Makes "/user/home/index.html" and "/user/home" both become "/user/home/"
 function normalizePath(path) {
@@ -25,59 +44,175 @@ function normalizePath(path) {
   return path;
 }
 
-function renderNav() {
-  const container = document.getElementById("nav-container");
-  if (!container) return; // page has no nav container (e.g. login page)
-
-  // Read the role saved by userAuth.js at login
- let userRole = sessionStorage.getItem("account");
-
-if (!userRole) {
-  if (window.location.pathname.startsWith("/admin")) {
-    userRole = "admin";
-  } else if (window.location.pathname.startsWith("/user")) {
-    userRole = "user";
-  }
+function isActive(item) {
+  // startsWith keeps "Borrow" lit on sub-pages like /user/borrow/confirm/.
+  // The trailing "/" is what stops "/user/borrow/" from matching "/user/borrowed/".
+  return normalizePath(window.location.pathname).startsWith(normalizePath(item));
 }
 
+function getRoleFromUrl() {
+  // "/admin/equipments/".split("/") gives ["", "admin", "equipments", ""],
+  // so index 1 is the first folder name.
+  const folder = window.location.pathname.split("/")[1];
+  const knownRoles = Object.keys(NAV); // ["user", "admin", "guest"]
+
+  if (knownRoles.includes(folder)) {
+    return folder;
+  }
+  return null; // not inside a role folder (e.g. /login)
+}
 //const role = sessionStorage.getItem("userRole"); security purpose
 // const links = NAV_LINKS[role];
 // if (!links) return;
 
-const links = NAV_LINKS[userRole];
-if (!links) return;
-
   const currentPath = normalizePath(window.location.pathname);
 
-  // Build one <li> per link; add "active" if it matches the current page
-  const linksHTML = links
-    .map((link) => {
-      const linkPath = normalizePath(link.href);
-      const activeClass = currentPath.startsWith(linkPath) ? " active" : "";
-      return `
-        <li class="nav-item">
-          <a href="${link.href}" class="nav-link${activeClass}">${link.label}</a>
-        </li>`;
-    })
-    .join("");
 
-  container.innerHTML = `
-    <header class="site-header">
-      <nav class="navbar">
-        <a href="${links[0].href}" class="logo">
-          <h1 class="logo-name">
-            <span class="highlight">K</span>ari<span class="highlight">E</span>quip
-          </h1>
+function navItemHTML(link) {
+  const active = isActive(link.item);
+  const linkClass = active ? "nav-link active" : "nav-link";
+  const current = active ? ' aria-current="page"' : ""; // tells screen readers "you are here"
+
+  return `<li class="nav-item"><a href="${link.item}" class="${linkClass}"${current}>${link.label}</a></li>`;
+}
+
+function memberNavHTML(role, config, itemsHTML) {
+  // `role` is safe to put in the HTML because getRoleFromUrl() only returns names from NAV_CONFIG.
+  return `
+    <header class="site-header site-header--${role}">
+      <nav class="navbar" aria-label="Main">
+        <a href="${config.home}" class="logo">
+          <span class="logo-name">${logo}</span>
         </a>
-        <ul class="nav-list">${linksHTML}
-        </ul>
+        <ul class="nav-list">${itemsHTML}</ul>
       </nav>
     </header>`;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  renderNav();
-});
+function guestNavHTML(config, itemsHTML) {
+  return `
+    <header class="header">
+      <nav aria-label="Main">
+        <ul class="left-side">
+          <li>
+            <a href="${config.home}" class="logo">
+              <h1 class="logo-name">${logo}</h1>
+            </a>
+          </li>
+        </ul>
+        <ul>${itemsHTML}</ul>
+        <ul class="right-side">
+          <li><a href="${config.cta.item}" class="login-btn">${config.cta.label}</a></li>
+        </ul>
+      </nav>
+    </header>`;
+
+    
+}
+
+function renderNav() {
+  const container = document.getElementById("nav-container");
+  if (!container) return; // page has no nav container (e.g. login page)
+
+  const role = getRoleFromUrl();
+  if (!role) {
+    console.warn("renderNav: no nav for " + window.location.pathname + " (expected /admin/, /user/ or /guest/)");
+    return;
+  }
+
+  const config = NAV[role];
+
+  // Home first, then the role's links (same for every role)
+  let itemsHTML = navItemHTML({ label: "Home", item: config.home });
+  for (const item of config.links) {
+    itemsHTML += navItemHTML(item);
+  }
+
+  // The only condition: which design?
+  if (role === "guest") {
+    container.innerHTML = guestNavHTML(config, itemsHTML);
+  } else {
+    container.innerHTML = memberNavHTML(role, config, itemsHTML);
+  }
+}
+
+
+
+document.addEventListener("DOMContentLoaded", renderNav);
+
+const footerLinks = {
+  guest: [
+    { label: 'Home', href: '/guest/dashboard.html' },
+    { label: 'Equipments', href: '/guest/equipments.html' },
+    { label: 'Creator', href: '/guest/creator.html' },
+    { label: 'About', href: '/guest/about.html' },
+    { label: 'Login', href: '/login.html' },
+  ],
+  user: [
+    { label: 'Dashboard', href: '/user/dashboard.html' },
+    { label: 'Borrow equipment', href: '/user/borrow.html' },
+    { label: 'Return equipment', href: '/user/return.html' },
+  ],
+  admin: [
+    { label: 'Dashboard', href: '/admin/dashboard.html' },
+    { label: 'Inventory', href: '/admin/inventory.html' },
+    { label: 'Reports', href: '/admin/reports.html' },
+  ],
+};
+
+function renderFooter() {
+  // The role saved at login ('user' or 'admin'). Anyone else is a guest.
+  const role = sessionStorage.getItem('account');
+  const links = footerLinks[role] || footerLinks.guest;
+  const year = new Date().getFullYear();
+
+  const linkItems = links
+    .map((link) => `<li><a href="${link.href}">${link.label}</a></li>`)
+    .join('');
+
+  const footer = document.createElement('footer');
+  footer.className = 'site-footer';
+  footer.innerHTML = `
+    <div class="site-footer__inner">
+      <div>
+        <p class="site-footer__brand"><span class="site-footer__accent">K</span>ari<span class="site-footer__accent">E</span>quip</p>
+        <p class="site-footer__tagline">Equipment borrowing system you need.</p>
+      </div>
+    </div>
+    <p class="site-footer__bottom">&copy; ${year} KariEquip. All rights reserved.</p>
+  `;
+
+  const container = document.getElementById('footer-container');
+  if (container) {
+    container.replaceChildren(footer);
+  } else {
+    document.body.append(footer);
+  }
+}
+
+renderFooter();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const greetings = document.getElementById("greetings");
