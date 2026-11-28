@@ -236,10 +236,6 @@ td, th {
   padding: 8px;
 }
 
-.greetings{
-    padding-bottom: 2rem;
-}
-
 :root {
   --bg: #0f172a;
   --accent: #f5b301;

@@ -119,6 +119,26 @@ h2, p { margin: 0; }
   color: var(--muted);
 }
 
+.card__btn{
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.card__btn {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.card__btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
 .card__save:hover { border-color: var(--muted); }
 
 .card__save[aria-pressed="true"] {
@@ -214,3 +234,5 @@ h2, p { margin: 0; }
   .card--wide .card__body { flex-direction: column; align-items: flex-start; }
   .card--small { max-width: none; }
 }
+
+#equipment-list { display: contents; }
