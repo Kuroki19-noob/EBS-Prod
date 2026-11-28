@@ -3,37 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Borrow | User</title>
+    <title>Borrow equipment | KariEquip</title>
     <link rel="stylesheet" href="/assets/css/style.css" />
-    
+    <link rel="stylesheet" href="/assets/css/equipment.css" />
   </head>
   <body>
     <div id="nav-container"></div>
-    <main class="dashboard-wrap">
-    <h1 id="greetings" class="greetings"></h1>
-    <section class="borrow-section">
-        <div class="borrow-container">
-          <div class="borrow-title">
-            <h1 style="padding-bottom: 1rem;">Available Equipments</h1>
-          </div>
-          <div class="borrow-content">
-            <table>
-              <thead>
-                <tr>
-                  <th>Equipments</th>
-                  <th>Quantity</th>
-                  <th>Availability</th>
-                  <th>status</th>
-                  <th>Borrow?</th>
-                </tr>
-              </thead>
-              <tbody id="borrow-table-body"></tbody>
-            </table>
-          </div>
-        </div>
+    <main class="dashboard-wrap equipment-page">
+      <h1 id="greetings" class="greetings">Available equipment</h1>
+      <p class="equipment-intro">Choose an item to borrow. This demo saves changes only in this browser.</p>
+      <p id="borrow-message" class="equipment-message" role="status" aria-live="polite"></p>
+      <section aria-label="Available equipment">
+        <div id="borrow-equipment-list" class="equipment-grid"></div>
       </section>
-    <script src="/assets/js/app.js"></script>
-    <script src="/assets/js/equipments.js"></script>
     </main>
+
+    <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/equipment-store.js"></script>
+    <script src="/assets/js/equipment-cards.js"></script>
   </body>
 </html>

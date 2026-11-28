@@ -1,0 +1,173 @@
+/* Shared styles for the admin inventory and borrower equipment cards. */
+.equipment-page {
+  width: min(100% - 2rem, 1100px);
+  margin: 1.5rem auto;
+  padding: 1rem 0;
+}
+
+.equipment-page .greetings {
+  margin-bottom: 0.35rem;
+}
+
+.equipment-intro {
+  margin-bottom: 1.5rem;
+  color: #555;
+}
+
+.equipment-panel {
+  max-width: 760px;
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+}
+
+.equipment-panel h2,
+.equipment-list-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.equipment-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.equipment-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.equipment-form input {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.equipment-form input:focus-visible,
+.equipment-button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.equipment-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  grid-column: 1 / -1;
+}
+
+.equipment-button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #111;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.equipment-button:hover {
+  background: #333;
+}
+
+.equipment-button--secondary {
+  background: #fff;
+  color: #111;
+}
+
+.equipment-button--danger {
+  border-color: #9f1d1d;
+  background: #9f1d1d;
+}
+
+.equipment-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.equipment-message {
+  min-height: 1.5rem;
+  margin: 0.75rem 0 0;
+  color: #333;
+}
+
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.equipment-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+.equipment-card__image,
+.equipment-card__placeholder {
+  display: block;
+  width: 100%;
+  height: 170px;
+  background: #eee;
+  object-fit: cover;
+}
+
+.equipment-card__placeholder {
+  display: grid;
+  place-items: center;
+  color: #555;
+}
+
+.equipment-card__content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1rem;
+}
+
+.equipment-card__title {
+  font-size: 1.15rem;
+}
+
+.equipment-card__meta,
+.equipment-card__availability {
+  color: #444;
+}
+
+.equipment-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.equipment-empty {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  border: 1px dashed #aaa;
+  border-radius: 8px;
+  color: #444;
+}
+
+@media (max-width: 600px) {
+  .equipment-form {
+    grid-template-columns: 1fr;
+  }
+}
