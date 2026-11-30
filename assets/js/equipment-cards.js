@@ -53,17 +53,20 @@
   }
 
   list.addEventListener("click", (event) => {
-    const button = event.target.closest('button[data-action="borrow"]');
-    if (!button || button.disabled) return;
-    try {
-      const item = EquipmentStore.borrow(button.dataset.id);
-      message.textContent = "Borrowed one “" + item.name + ". " + item.available + " remain available.";
-      render();
-    } catch (error) {
-      message.textContent = error.message || "Could not borrow this equipment.";
-      render();
-    }
-  });
+  const button = event.target.closest('button[data-action="borrow"]');
+  if (!button || button.disabled) return;
+
+  try {
+    const item = EquipmentStore.borrow(button.dataset.id);
+    borrowItem(item);
+    message.textContent =
+      "Borrowed one “" + item.name + "”. " + item.available + " remain available.";
+    render();
+  } catch (error) {
+    message.textContent = error.message || "Could not borrow this equipment.";
+    render();
+  }
+});
 
   try {
     render();

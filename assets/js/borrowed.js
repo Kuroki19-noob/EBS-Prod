@@ -41,38 +41,28 @@ function saveBorrowed(list) {
 // Who is logged in? If your login saves something different,
 // this is the ONE place to change.
 function currentBorrower() {
-  return sessionStorage.getItem("account") || "user";
-}
-
-
-/* ---------- 2. RULES ---------- */
-
-// Is this equipment borrowed right now (not returned yet)?
-// String() on both sides because data-id attributes always come back as text.
-function isBorrowed(equipmentId) {
-  return getBorrowed().some(
-    (record) =>
-      String(record.equipmentId) === String(equipmentId) &&
-      record.status === "borrowed"
+  return (
+    sessionStorage.getItem("borrower") ||
+    sessionStorage.getItem("account") ||
+    "user"
   );
 }
 
-// CREATE: add an item to Borrowed.
-// Returns true if it worked, false if it is already borrowed.
 function borrowItem(item, borrower = currentBorrower()) {
-  const equipmentId = item.id ?? item.name; // no id on your equipment? the name works too
-  if (isBorrowed(equipmentId)) return false;
-
+  const equipmentId = item.id ?? item.name;
   const list = getBorrowed();
+
   list.push({
-    id: Date.now(), // id of this borrow record
-    equipmentId: equipmentId,
+    id: window.crypto?.randomUUID?.() || String(Date.now()) + Math.random(),
+    equipmentId,
     name: item.name,
+    category: item.category || "",
     image: item.image || "",
-    borrower: borrower,
+    borrower,
     borrowedAt: new Date().toISOString(),
-    status: "borrowed", // becomes "returned" later
+    status: "borrowed",
   });
+
   saveBorrowed(list);
   return true;
 }

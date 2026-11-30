@@ -29,7 +29,8 @@ document.addEventListener("DOMContentLoaded", () => {
         username === account.username &&
         password === account.password
       ) {
-        //sessionStorage.setItem("account", role);
+        sessionStorage.setItem("account", role);
+        sessionStorage.setItem("borrower", username);
         loginMessage.textContent = "Login successful!";
         loginMessage.className = "login-message success";
 
@@ -45,5 +46,4 @@ document.addEventListener("DOMContentLoaded", () => {
   
   }
 });
-
 
