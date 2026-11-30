@@ -69,10 +69,7 @@ function renderTable() {
       <td>${item.status}</td>
       <td><button class="borrow-btn" data-key="${key}" ${item.quantity === 0 ? 'disabled' : ''}>Borrow</button></td>
     `;
-
-   
     tbody.appendChild(row);
-
   });
 }
 
