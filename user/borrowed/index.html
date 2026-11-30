@@ -6,19 +6,20 @@
     <title>Borrowed | User</title>
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/user.css">
+    <link rel="stylesheet" href="/assets/css/equipment.css">
 </head>
 <body>
     <div id="nav-container"></div>
     <main class="dashboard-wrap">
       <h1 id="greetings" class="greetings"></h1>
-      <div id="borrowed-list"></div>
+      <div id="borrowed-list" class="equipment-grid"></div>
 
       
     <script src="/assets/js/app.js"></script>
-    <script src="/assets/js/equipment-store.js"></script>
     <script src="/assets/js/borrowed.js"></script>
-    <script src="/assets/js/equipment-cards.js"></script>
-    
+    <script>
+         setupBorrowedPage("borrowed-list");
+    </script>
     </main>
 </body>
 </html>

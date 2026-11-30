@@ -119,16 +119,25 @@ function renderBorrowed(containerId) {
   }
 
   container.innerHTML = items
-    .map(
-      (r) => `
-      <article class="borrowed-card">
-        ${r.image ? `<img src="${escapeHTML(r.image)}" alt="${escapeHTML(r.name)}">` : ""}
-        <h3>${escapeHTML(r.name)}</h3>
-        <p>Borrowed on ${new Date(r.borrowedAt).toLocaleDateString()}</p>
-        <button class="return-btn" data-id="${escapeHTML(r.id)}">Return</button>
+  .map(
+    (r) => `
+      <article class="equipment-card borrowed-card">
+        ${
+          r.image
+            ? `<img class="equipment-card__image" src="${escapeHTML(r.image)}" alt="${escapeHTML(r.name)}">`
+            : `<div class="equipment-card__placeholder">No image</div>`
+        }
+        <div class="equipment-card__content">
+          <h3 class="equipment-card__title">${escapeHTML(r.name)}</h3>
+          <p class="equipment-card__meta">${escapeHTML(r.category || "")}</p>
+          <p>Borrowed on ${new Date(r.borrowedAt).toLocaleDateString()}</p>
+          <div class="equipment-card__actions">
+            <button class="equipment-button" data-id="${escapeHTML(r.id)}">Return</button>
+          </div>
+        </div>
       </article>`
-    )
-    .join("");
+  )
+  .join("");
 }
 
 // Call this once on the page that has the Borrowed section.
@@ -146,4 +155,5 @@ function setupBorrowedPage(containerId) {
   });
 
   renderBorrowed(containerId);
+  
 }
