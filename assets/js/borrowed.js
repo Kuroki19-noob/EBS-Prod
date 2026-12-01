@@ -158,3 +158,9 @@ function setupBorrowedPage(containerId) {
   
 }
 
+function clearAllBorrowed() {
+  saveBorrowed([]);
+}
+
+window.BorrowedStore = Object.freeze({ clearAllBorrowed });
+

@@ -16,6 +16,8 @@
     return node;
   }
 
+  
+
   function render() {
     const items = EquipmentStore.getAll();
     if (items.length === 0) {
@@ -71,7 +73,7 @@
     submitButton.textContent = "Add equipment";
     cancelButton.hidden = true;
   }
-  
+
   const restoreButton = document.getElementById("restore-btn");
 
 if (restoreButton) {
@@ -82,14 +84,17 @@ if (restoreButton) {
 
     try {
       EquipmentStore.restoreSample();
+      window.BorrowedStore.clearAllBorrowed();
       resetForm();
       render();
-      showMessage("Sample equipment restored.");
+      showMessage("Sample equipment restored and all borrowed records cleared.");
     } catch (error) {
       showMessage(error.message || "Could not restore sample equipment.");
     }
   });
 }
+
+
 
   function showMessage(text) {
     message.textContent = text;
@@ -161,3 +166,4 @@ if (restoreButton) {
     console.error(error);
   }
 })();
+
