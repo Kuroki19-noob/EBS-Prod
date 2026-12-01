@@ -158,12 +158,3 @@ function setupBorrowedPage(containerId) {
   
 }
 
- const restoreBtn = document.getElementById('restore-btn');
-if (restoreBtn) {
-  restoreBtn.addEventListener('click', () => {
-    if (!confirm('Restore all equipment to the original sample data? Borrow records and edits will be lost.')) return;
-    const db = resetToSample();
-    render(db);             // the same function that draws your cards or table on page load
-  });
-}
-
