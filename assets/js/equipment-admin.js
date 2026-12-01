@@ -71,6 +71,25 @@
     submitButton.textContent = "Add equipment";
     cancelButton.hidden = true;
   }
+  
+  const restoreButton = document.getElementById("restore-btn");
+
+if (restoreButton) {
+  restoreButton.addEventListener("click", () => {
+    if (!window.confirm("Restore the sample equipment? Current equipment changes will be lost.")) {
+      return;
+    }
+
+    try {
+      EquipmentStore.restoreSample();
+      resetForm();
+      render();
+      showMessage("Sample equipment restored.");
+    } catch (error) {
+      showMessage(error.message || "Could not restore sample equipment.");
+    }
+  });
+}
 
   function showMessage(text) {
     message.textContent = text;

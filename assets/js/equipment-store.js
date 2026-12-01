@@ -116,6 +116,14 @@
     return { ...item };
   }
 
+  function restoreSample() {
+  const items = copy(SEED_EQUIPMENT);
+  save(items);
+  return copy(items);
+}
 
-  window.EquipmentStore = Object.freeze({ getAll, create, update, remove, borrow });
+
+
+
+  window.EquipmentStore = Object.freeze({ getAll, create, update, remove, borrow, restoreSample});
 })();
