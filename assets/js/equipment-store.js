@@ -116,5 +116,6 @@
     return { ...item };
   }
 
+
   window.EquipmentStore = Object.freeze({ getAll, create, update, remove, borrow });
 })();
