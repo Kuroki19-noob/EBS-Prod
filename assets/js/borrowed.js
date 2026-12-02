@@ -48,9 +48,33 @@ function currentBorrower() {
   );
 }
 
+function todayStamp(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}${month}${day}`;
+}
+
+function makeBorrowRef(records) {
+  const head = `B-${todayStamp()}-`;
+
+  const highest = records.reduce((max, record) => {
+    const ref = record.refNumber;
+    if (!ref || !ref.startsWith(head)) return max;
+
+    const sequence = Number(ref.slice(head.length));
+    return Number.isFinite(sequence) ? Math.max(max, sequence) : max;
+  }, 0);
+
+  return head + String(highest + 1).padStart(4, "0");
+}
+
 function borrowItem(item, borrower = currentBorrower()) {
+  if (!item) throw new Error("Cannot borrow: equipment was not provided.");
+
   const equipmentId = item.id ?? item.name;
   const list = getBorrowed();
+  const refNumber = makeBorrowRef(list);
 
   list.push({
     id: window.crypto?.randomUUID?.() || String(Date.now()) + Math.random(),
@@ -59,12 +83,13 @@ function borrowItem(item, borrower = currentBorrower()) {
     category: item.category || "",
     image: item.image || "",
     borrower,
+    refNumber,
     borrowedAt: new Date().toISOString(),
     status: "borrowed",
   });
 
   saveBorrowed(list);
-  return true;
+  return refNumber;
 }
 
 // READ: what this person has right now
@@ -130,7 +155,7 @@ function renderBorrowed(containerId) {
         <div class="equipment-card__content">
           <h3 class="equipment-card__title">${escapeHTML(r.name)}</h3>
           <p class="equipment-card__meta">${escapeHTML(r.category || "")}</p>
-          <p>Borrowed on ${new Date(r.borrowedAt).toLocaleDateString()}</p>
+          <p>Ref No: ${escapeHTML(r.refNumber)}</p>
           <div class="equipment-card__actions">
             <button class="equipment-button" data-id="${escapeHTML(r.id)}">Return</button>
           </div>
