@@ -94,8 +94,6 @@ if (restoreButton) {
   });
 }
 
-
-
   function showMessage(text) {
     message.textContent = text;
   }

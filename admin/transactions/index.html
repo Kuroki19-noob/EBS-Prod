@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+    <div id="nav-container"></div>
+    <main class="dashboard-wrap">
+      <h1 id="greetings"></h1>
+      <section
+        class="equipment-list-section"
+        aria-labelledby="transactions-title">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Equipment</th>
+                <th>Borrower</th>
+                <th>Borrowed</th>
+                <th>Status</th>
+                <th>Returned</th>
+              </tr>
+            </thead>
+            <tbody id="admin-transactions"></tbody>
+          </table>
+        </div>
+      </section>
+      <script src="/assets/js/app.js"></script>
+      <script src="/assets/js/borrowed.js"></script>
+      <script src="/assets/js/equipment-admin.js"></script>
+      <script src="/assets/js/admin-transactions.js"></script>
+    </main>
+  </body>
+</html>

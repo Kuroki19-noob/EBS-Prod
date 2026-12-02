@@ -99,6 +99,16 @@ function getMyBorrowed(borrower = currentBorrower()) {
   );
 }
 
+function getAllBorrowed() {
+    return getBorrowed();
+  }
+
+  window.BorrowedStore = Object.freeze({
+    clearAllBorrowed,
+    getAllBorrowed,
+  });
+  
+
 // UPDATE: mark one record as returned (the record stays, so reports keep history)
 function returnItem(recordId) {
   const list = getBorrowed();

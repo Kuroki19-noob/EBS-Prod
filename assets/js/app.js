@@ -14,7 +14,7 @@ const NAV = {
       { label: "Equipment", item: "/admin/equipments/" },
       { label: "Inventory", item: "/admin/inventory/" },
       { label: "Reports", item: "/admin/reports/" },
-      { label: "User", item: "/admin/user-data/" },
+      { label: "Transactions", item: "/admin/transactions/" },
     ],
   },
   guest: {
@@ -215,7 +215,7 @@ renderFooter();
 
 
 document.addEventListener("DOMContentLoaded", () => {
-  const greetings = document.getElementById("greetings");
+  cons = document.getElementById("greetings");
   const currentPage = window.location.pathname;
 
   // Testing Purpose
@@ -252,8 +252,8 @@ document.addEventListener("DOMContentLoaded", () => {
       greetings.textContent = "Borrowed Section";
     } else if (currentPage.includes("admin/reports")) {
       greetings.textContent = "Reports Section";
-    }else if(currentPage.includes("admin/user-data")) {
-      greetings.textContent = "Users Section";
+    }else if(currentPage.includes("admin/transactions")) {
+      greetings.textContent = "Transactions";
     } 
     else {
       greetings.textContent = "Admin Dashboard";
