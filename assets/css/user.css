@@ -236,3 +236,16 @@ h2, p { margin: 0; }
 }
 
 #equipment-list { display: contents; }
+
+.chart-container {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+#borrowReturnChart {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
