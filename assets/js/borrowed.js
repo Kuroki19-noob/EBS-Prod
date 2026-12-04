@@ -99,15 +99,10 @@ function getMyBorrowed(borrower = currentBorrower()) {
   );
 }
 
-function getAllBorrowed() {
-    return getBorrowed();
-  }
 
-  window.BorrowedStore = Object.freeze({
-    clearAllBorrowed,
-    getAllBorrowed,
-  });
-  
+
+ 
+
 
 // UPDATE: mark one record as returned (the record stays, so reports keep history)
 function returnItem(recordId) {
@@ -197,5 +192,9 @@ function clearAllBorrowed() {
   saveBorrowed([]);
 }
 
-window.BorrowedStore = Object.freeze({ clearAllBorrowed });
+function getAllBorrowed() {
+    return getBorrowed();   
+  }
+
+window.BorrowedStore = Object.freeze({ clearAllBorrowed,getAllBorrowed });
 

@@ -5,8 +5,8 @@ const NAV = {
     links: [
       { label: "Borrow", item: "/user/borrow/" },
       { label: "Borrowed", item: "/user/borrowed/" },
-      { label: "Reports", item: "/user/reports/" },
     ],
+    cta: { label: "Log out", item: "/login" },
   },
   admin: {
     home: "/admin/dashboard",
@@ -16,6 +16,7 @@ const NAV = {
       { label: "Reports", item: "/admin/reports/" },
       { label: "Transactions", item: "/admin/transactions/" },
     ],
+    cta: { label: "Log out", item: "/login" },
   },
   guest: {
     home: "/guest/dashboard",
@@ -80,11 +81,18 @@ function memberNavHTML(role, config, itemsHTML) {
   // `role` is safe to put in the HTML because getRoleFromUrl() only returns names from NAV_CONFIG.
   return `
     <header class="site-header site-header--${role}">
-      <nav class="navbar" aria-label="Main">
+      <nav aria-label="Main">
+      <ul class="left-side">
+      <li>
         <a href="${config.home}" class="logo">
           <span class="logo-name">${logo}</span>
         </a>
-        <ul class="nav-list">${itemsHTML}</ul>
+        </li>
+      </ul>
+        <ul>${itemsHTML}</ul>
+        <ul class="right-side">
+          <li><a href="${config.cta.item}" class="login-btn" data-logout>${config.cta.label}</a></li>
+        </ul>
       </nav>
     </header>`;
 }
@@ -102,7 +110,7 @@ function guestNavHTML(config, itemsHTML) {
         </ul>
         <ul>${itemsHTML}</ul>
         <ul class="right-side">
-          <li><a href="${config.cta.item}" class="login-btn">${config.cta.label}</a></li>
+          <li><a href="${config.cta.item}" class="login-btn" data-logout>${config.cta.label}</a></li>
         </ul>
       </nav>
     </header>`;
