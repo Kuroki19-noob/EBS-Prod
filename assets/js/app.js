@@ -12,7 +12,6 @@ const NAV = {
     home: "/admin/dashboard",
     links: [
       { label: "Equipment", item: "/admin/equipments/" },
-      { label: "Inventory", item: "/admin/inventory/" },
       { label: "Reports", item: "/admin/reports/" },
       { label: "Transactions", item: "/admin/transactions/" },
     ],
