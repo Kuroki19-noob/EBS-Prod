@@ -54,8 +54,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const AUTH = {
   key: "account",                              // sessionStorage key your nav already reads
-  loginPage: "/login",             // <-- change to your real login page
-  home: { admin: "/admin/", user: "/user/" }   // <-- where each role lands after login
+  loginPage: "../../login",             // <-- change to your real login page
+  home: { admin: "../../admin/", user: "../../user/" }   // <-- where each role lands after login
 };
 
 // Who is logged in? Returns "admin", "user", or null (nobody / unknown value).
