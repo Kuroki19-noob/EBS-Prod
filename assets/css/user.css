@@ -234,8 +234,19 @@ h2, p { margin: 0; }
   .card--wide .card__body { flex-direction: column; align-items: flex-start; }
   .card--small { max-width: none; }
 }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  width: min(100% - 2rem, 1100px);
+  margin: 0 auto;
+  animation: fadeUp 0.8s ease both;
+}
 
-#equipment-list { display: contents; }
+.card--small {
+  min-width: 0;
+  max-width: none;
+}
 
 .chart-container {
   width: 100vw;
