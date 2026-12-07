@@ -1,30 +1,30 @@
 // Navigation links for each role (the only place links are written)
 const NAV = {
   user: {
-    home: "/user/dashboard",
+    home: "../../user/dashboard",
     links: [
-      { label: "Borrow", item: "/user/borrow/" },
-      { label: "Borrowed", item: "/user/borrowed/" },
+      { label: "Borrow", item: "../../user/borrow/" },
+      { label: "Borrowed", item: "../../user/borrowed/" },
     ],
-    cta: { label: "Log out", item: "/login" },
+    cta: { label: "Log out", item: "../../login" },
   },
   admin: {
-    home: "/admin/dashboard",
+    home: "../../admin/dashboard",
     links: [
-      { label: "Equipment", item: "/admin/equipments/" },
-      { label: "Reports", item: "/admin/reports/" },
-      { label: "Transactions", item: "/admin/transactions/" },
+      { label: "Equipment", item: "../../admin/equipments/" },
+      { label: "Reports", item: "../../admin/reports/" },
+      { label: "Transactions", item: "../../admin/transactions/" },
     ],
-    cta: { label: "Log out", item: "/login" },
+    cta: { label: "Log out", item: "../../login" },
   },
   guest: {
-    home: "/guest/dashboard",
+    home: "../../guest/dashboard",
     links: [
-      { label: "Purpose", item: "/guest/purpose/" },
-      { label: "Creator", item: "/guest/creator/" }, // was labelled "Reports"
-      { label: "About", item: "/guest/about/" },     // was labelled "User"
+      { label: "Purpose", item: "../../guest/purpose/" },
+      { label: "Creator", item: "../../guest/creator/" }, // was labelled "Reports"
+      { label: "About", item: "../../guest/about/" },     // was labelled "User"
     ],
-    cta: { label: "Login", item: "/login" },
+    cta: { label: "Login", item: "../../login" },
   },
 };
 

@@ -79,7 +79,7 @@ const guestCards = [
   {
     el: smallCard[0],
     title: "Interested?",
-    image: "/assets/images/equimg.jpg",
+    image: "../../assets/images/equimg.jpg",
     alt: "equipment",
     text: "If you are interested try our website its free",
     action: "Login",
@@ -87,7 +87,7 @@ const guestCards = [
   {
     el: smallCard[1],
     title: "Purpose",
-    image: "/assets/images/equimg.jpg",
+    image: "../../assets/images/equimg.jpg",
     alt: "equipment",
     text: "Do you wanna know whats this website used for?",
     action: "Open",
@@ -95,7 +95,7 @@ const guestCards = [
   {
     el: smallCard[2],
     title: "Creator",
-    image: "/assets/images/equimg.jpg",
+    image: "../../assets/images/equimg.jpg",
     alt: "creator",
     text: "Interested of the creator check my socials",
     action: "Open",
@@ -103,7 +103,7 @@ const guestCards = [
   {
     el: smallCard[3],
     title: "About",
-    image: "/assets/images/equimg.jpg",
+    image: "../../assets/images/equimg.jpg",
     alt: "equipment",
     text: "What is this about click the button below",
     action: "Open",
