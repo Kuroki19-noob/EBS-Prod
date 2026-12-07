@@ -116,8 +116,15 @@ function guestNavHTML(config, itemsHTML) {
 
     
 }
+function getRole() {
+  return ['admin', 'user', 'guest'].find(r => location.pathname.includes(`/${r}/`)) || 'guest';
+}
 
 function renderNav() {
+  const box = document.getElementById('nav-container');
+  if (!box) return console.error('nav container not found on', location.pathname);
+  const links = NAV[getRole()];
+  
   const container = document.getElementById("nav-container");
   if (!container) return; // page has no nav container (e.g. login page)
 
