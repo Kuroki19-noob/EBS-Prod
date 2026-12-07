@@ -23,7 +23,6 @@
 
 const BORROWED_KEY = "borrowedItems";
 
-
 /* ---------- 1. STORAGE ---------- */
 
 function getBorrowed() {
@@ -95,14 +94,9 @@ function borrowItem(item, borrower = currentBorrower()) {
 // READ: what this person has right now
 function getMyBorrowed(borrower = currentBorrower()) {
   return getBorrowed().filter(
-    (record) => record.borrower === borrower && record.status === "borrowed"
+    (record) => record.borrower === borrower && record.status === "borrowed",
   );
 }
-
-
-
- 
-
 
 // UPDATE: mark one record as returned (the record stays, so reports keep history)
 function returnItem(recordId) {
@@ -120,7 +114,6 @@ function returnItem(recordId) {
 function removeBorrowed(recordId) {
   saveBorrowed(getBorrowed().filter((r) => String(r.id) !== String(recordId)));
 }
-
 
 /* ---------- 3. SCREEN ---------- */
 
@@ -149,8 +142,8 @@ function renderBorrowed(containerId) {
   }
 
   container.innerHTML = items
-  .map(
-    (r) => `
+    .map(
+      (r) => `
       <article class="equipment-card borrowed-card">
         ${
           r.image
@@ -161,13 +154,13 @@ function renderBorrowed(containerId) {
           <h3 class="equipment-card__title">${escapeHTML(r.name)}</h3>
           <p class="equipment-card__meta">${escapeHTML(r.category || "")}</p>
           <p>Ref No: ${escapeHTML(r.refNumber)}</p>
-          <div class="equipment-card__actions">
-            <button class="equipment-button" data-id="${escapeHTML(r.id)}">Return</button>
-          </div>
+          <button type="button" class="equipment-button return-btn" data-id="${escapeHTML(r.id)}">
+             Return
+          </button>
         </div>
-      </article>`
-  )
-  .join("");
+      </article>`,
+    )
+    .join("");
 }
 
 // Call this once on the page that has the Borrowed section.
@@ -177,22 +170,34 @@ function setupBorrowedPage(containerId) {
 
   // One listener handles every Return button, even ones drawn later.
   container.addEventListener("click", (event) => {
-  const button = event.target.closest(".return-btn");
-  if (!button || !container.contains(button)) return;
+    const button = event.target.closest(".return-btn");
+    if (!button || !container.contains(button)) return;
 
-  const equipmentId = button.dataset.id;
-  if (!equipmentId) return;
+    const equipmentId = button.dataset.id;
+    if (!equipmentId) return;
 
-  returnItem(equipmentId);
+    returnItem(equipmentId);
+    renderBorrowed(containerId);
+
+    if (window.BorrowedStore?.renderChart) {
+      window.BorrowedStore.renderChart();
+    }
+  });
+
   renderBorrowed(containerId);
+}
 
-  if (window.BorrowedStore?.renderChart) {
-    window.BorrowedStore.renderChart();
-  }
-});
+function returnItem(recordId) {
+  const list = getBorrowed();
+  const record = list.find((r) => String(r.id) === String(recordId));
 
-  renderBorrowed(containerId);
-  
+  if (!record || record.status !== "borrowed") return false;
+  if (!window.EquipmentStore?.returnUnit(record.equipmentId)) return false;
+
+  record.status = "returned";
+  record.returnedAt = new Date().toISOString();
+  saveBorrowed(list);
+  return true;
 }
 
 function clearAllBorrowed() {
@@ -200,8 +205,7 @@ function clearAllBorrowed() {
 }
 
 function getAllBorrowed() {
-    return getBorrowed();   
-  }
+  return getBorrowed();
+}
 
-window.BorrowedStore = Object.freeze({ clearAllBorrowed,getAllBorrowed, });
-
+window.BorrowedStore = Object.freeze({ clearAllBorrowed, getAllBorrowed });

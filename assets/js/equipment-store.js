@@ -106,6 +106,20 @@
     save(remaining);
   }
 
+  function returnUnit(id) {
+  const items = readAll();
+  const item = items.find((entry) => entry.id === id);
+
+  if (!item || item.available >= item.total) return false;
+
+  item.available += 1;
+  save(items);
+  return true;
+}
+
+// Add returnUnit to the existing export:
+
+
   function borrow(id) {
     const items = readAll();
     const item = items.find((entry) => entry.id === id);
@@ -123,5 +137,5 @@
 }
 
 
-  window.EquipmentStore = Object.freeze({ getAll, create, update, remove, borrow, restoreSample});
+  window.EquipmentStore = Object.freeze({ getAll, create, update, remove, borrow, restoreSample, returnUnit});
 })();

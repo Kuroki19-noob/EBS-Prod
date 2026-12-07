@@ -136,12 +136,40 @@ const loginGreeting = [
   }
 ]
 
-// example data: yours would come from available.js
-const available = [
-  { title: "Available Equipment", available: 3},
-  { title: "Borrowed", available: 0 },
-  { title: "Returned Equipments", available: 5},
-  { title: "Lost Equipment", available: 6},
+const borrower =
+  sessionStorage.getItem("borrower") ||
+  sessionStorage.getItem("account") ||
+  "user";
 
+const equipment = window.EquipmentStore.getAll();
+const myRecords = window.BorrowedStore
+  .getAllBorrowed()
+  .filter((record) => record.borrower === borrower);
+
+const available = [
+  {
+    title: "Total equipment units",
+    available: equipment.reduce(
+      (sum, item) => sum + (Number(item.total) || 0),
+      0
+    ),
+  },
+  {
+    title: "Currently borrowed",
+    available: myRecords.filter((record) => record.status === "borrowed").length,
+  },
+  {
+    title: "Returned",
+    available: myRecords.filter((record) => record.status === "returned").length,
+  },
+  {
+    title: "Lost",
+    available: myRecords.filter((record) => record.status === "lost").length,
+  },
 ];
+
+renderEquipmentCards("equipment-list", available);
+
+// example data: yours would come from available.js
+
 renderEquipmentCards("equipment-list", available); // a <div id="equipment-list"> on the user page
