@@ -9,12 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
         user: {
           username: "lccborrower",
           password: "lccborrower123",
-          role: "/user/dashboard",
+          role: "../user/dashboard",
         },
         admin: {
           username: "lccborroweradmin",
           password: "lccborroweradmin123",
-          role: "/admin/dashboard",
+          role: "../admin/dashboard",
         },
       };
 
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
 const AUTH = {
   key: "account",                              // sessionStorage key your nav already reads
   loginPage: "../../login",             // <-- change to your real login page
-  home: { admin: "../../admin/", user: "../../user/" }   // <-- where each role lands after login
+  home: { admin: "../admin/", user: "../user/" }   // <-- where each role lands after login
 };
 
 // Who is logged in? Returns "admin", "user", or null (nobody / unknown value).
