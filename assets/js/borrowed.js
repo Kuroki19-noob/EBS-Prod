@@ -177,12 +177,19 @@ function setupBorrowedPage(containerId) {
 
   // One listener handles every Return button, even ones drawn later.
   container.addEventListener("click", (event) => {
-    const button = event.target.closest(".return-btn");
-    if (!button) return;
+  const button = event.target.closest(".return-btn");
+  if (!button || !container.contains(button)) return;
 
-    returnItem(button.dataset.id);
-    renderBorrowed(containerId); // redraw so the card disappears
-  });
+  const equipmentId = button.dataset.id;
+  if (!equipmentId) return;
+
+  returnItem(equipmentId);
+  renderBorrowed(containerId);
+
+  if (window.BorrowedStore?.renderChart) {
+    window.BorrowedStore.renderChart();
+  }
+});
 
   renderBorrowed(containerId);
   
@@ -196,5 +203,5 @@ function getAllBorrowed() {
     return getBorrowed();   
   }
 
-window.BorrowedStore = Object.freeze({ clearAllBorrowed,getAllBorrowed });
+window.BorrowedStore = Object.freeze({ clearAllBorrowed,getAllBorrowed, });
 
