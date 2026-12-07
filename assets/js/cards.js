@@ -71,7 +71,7 @@ const guestCards = [
   {
     el: document.getElementById("featured-card"),
     title: "Borrow Now",
-    image: "/assets/images/equipments.jpg",
+    image: "../../assets/images/equipments.jpg",
     alt: "Equipments",
     text: "Garden Equipments are Available to be borrowed",
     action: "Borrow Now",
