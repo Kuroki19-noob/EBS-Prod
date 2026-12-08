@@ -68,6 +68,18 @@ a {
     transition: background-color 0.3s ease;
 }
 
+.card--small {
+  min-width: 0;
+  max-width: none;
+}
+
+.chart-container {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
 a:hover {
     
 }
