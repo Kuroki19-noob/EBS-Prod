@@ -1,4 +1,3 @@
-
 /* GENERAL RESET */
 html, body {
     margin: 0;
@@ -6,25 +5,37 @@ html, body {
     min-height: 100%;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     min-height: 100vh;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+    overflow-wrap: anywhere;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
 }
 
 /* HEADER */
-.header {
+.header,
+.site-header {
     width: 100%;
     position: sticky;
     top: 0;
     z-index: 1000;
+}
+
+.header {
     background: transparent;
 }
 
 nav {
     padding: 15px 25px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -41,7 +52,6 @@ nav ul {
     padding: 0;
 }
 
-/* Right-side navigation */
 nav ul.right-side {
     padding-right: 10px;
     margin-left: auto;
@@ -53,11 +63,10 @@ nav ul.left-side {
 }
 
 li {
-    font-family: 'poppins',sans-serif;
+    font-family: 'poppins', sans-serif;
     list-style: none;
 }
 
-/* NAVIGATION LINKS */
 a {
     display: block;
     color: white;
@@ -68,18 +77,172 @@ a {
     transition: background-color 0.3s ease;
 }
 
-.card--small {
-  min-width: 0;
-  max-width: none;
+/* Shared responsive refinements for pages that load guest.css. */
+@media (max-width: 768px) {
+    nav,
+    .navbar {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 12px 16px;
+    }
+
+    nav ul {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    nav ul.left-side,
+    nav ul.right-side {
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul:not(.left-side):not(.right-side) {
+        flex: 1 1 100%;
+        order: 3;
+        justify-content: center;
+    }
+
+    nav ul.right-side {
+        margin-left: auto;
+    }
+
+    .dashboard-wrap,
+    .equipment-page {
+        width: min(100% - 1.5rem, 1100px);
+        margin: 1rem auto;
+        padding: 0.75rem 0;
+    }
+
+    .card-grid,
+    .equipment-grid {
+        width: min(100% - 1.5rem, 1100px);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 0.85rem;
+    }
+
+    .card--horizontal {
+        flex-direction: column;
+    }
+
+    .card--horizontal .card__media {
+        flex-basis: auto;
+        min-height: 180px;
+    }
+
+    .card--wide .card__body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .equipment-form {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-panel {
+        padding: 1rem;
+    }
+
+    .table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    #borrowReturnChart {
+        max-width: 100%;
+    }
+
+    .hero {
+        min-height: min(80svh, 720px);
+        padding: 1.25rem;
+    }
+
+    .hero-wrap {
+        width: 100%;
+    }
 }
 
-.chart-container {
-  width: 100vw;
-  height: 100vh;
-  max-width: 100%;
-  margin-inline: auto;
+@media (max-width: 480px) {
+    nav,
+    .navbar {
+        padding: 10px 12px;
+    }
+
+    nav ul {
+        gap: 4px;
+    }
+
+    nav a,
+    .nav-link,
+    .login-btn {
+        padding: 8px 9px;
+        font-size: 0.9rem;
+    }
+
+    .logo-name {
+        font-size: clamp(1.2rem, 6vw, 1.6rem);
+    }
+
+    .dashboard-wrap,
+    .equipment-page {
+        width: calc(100% - 1.25rem);
+        margin: 0.75rem auto;
+        padding: 0.5rem 0;
+    }
+
+    .card-grid,
+    .equipment-grid {
+        width: calc(100% - 1.25rem);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .card__body,
+    .card--large .card__body {
+        padding: 1rem;
+    }
+
+    .equipment-card__image,
+    .equipment-card__placeholder {
+        height: 150px;
+    }
+
+    .equipment-button,
+    button,
+    input,
+    select {
+        max-width: 100%;
+        min-height: 44px;
+    }
+
+    .hero {
+        min-height: 65svh;
+        padding: 1rem 0.75rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 14vw, 4rem);
+    }
+
+    .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.07em;
+    }
+
+    .site-footer__inner {
+        padding: 1.5rem 1rem;
+    }
 }
 
-a:hover {
-    
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
