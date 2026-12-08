@@ -56,17 +56,17 @@ function isActive(item) {
   return normalizePath(window.location.pathname).startsWith(normalizePath(item));
 }
 
-function getRoleFromUrl() {
+//function getRoleFromUrl() {
   // "/admin/equipments/".split("/") gives ["", "admin", "equipments", ""],
   // so index 1 is the first folder name.
-  const folder = window.location.pathname.split("/")[1];
-  const knownRoles = Object.keys(NAV); // ["user", "admin", "guest"]
+//  const folder = window.location.pathname.split("/")[1];
+// const knownRoles = Object.keys(NAV); // ["user", "admin", "guest"]
 
-  if (knownRoles.includes(folder)) {
-    return folder;
-  }
-  return null; // not inside a role folder (e.g. /login)
-}
+//  if (knownRoles.includes(folder)) {
+//    return folder;
+// }
+//  return null; // not inside a role folder (e.g. /login)
+//}
 //const role = sessionStorage.getItem("userRole"); security purpose
 // const links = NAV_LINKS[role];
 // if (!links) return;
