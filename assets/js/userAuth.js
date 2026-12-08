@@ -93,6 +93,12 @@ function requireRole(role) {
   });
 }
 
+// Returns "admin", "user", or null (nobody / unknown value).
+function getRoleFromUrl() {
+  const segments = window.location.pathname.split("/");
+  return segments.find((segment) => Object.hasOwn(NAV, segment)) || null;
+}
+
 function checkAccess(role) {
   const current = getRole();
   if (current === role) {

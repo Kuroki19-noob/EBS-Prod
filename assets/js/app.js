@@ -28,12 +28,6 @@ const NAV = {
   },
 };
 
-// Returns "admin", "user", or null (nobody / unknown value).
-function getRoleFromUrl() {
-  const segments = window.location.pathname.split("/");
-  return segments.find((segment) => Object.hasOwn(NAV, segment)) || null;
-}
-
 const container = document.getElementById("nav-container");
 console.log("renderNav:", window.location.pathname, container); 
 
