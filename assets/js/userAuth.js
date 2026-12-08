@@ -93,7 +93,12 @@ function requireRole(role) {
   });
 }
 
+const current = getRole();
 
+function getRole() {
+  const role = sessionStorage.getItem(AUTH.key);
+  return role === "admin" || role === "user" ? role : null;
+}
 
 function checkAccess(role) {
   const current = getRole();
