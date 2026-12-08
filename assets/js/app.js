@@ -235,7 +235,7 @@ renderFooter();
 
 
 document.addEventListener("DOMContentLoaded", () => {
-  cons = document.getElementById("greetings");
+  const greetings = document.getElementById("greetings");
   const currentPage = window.location.pathname;
 
   // Testing Purpose
