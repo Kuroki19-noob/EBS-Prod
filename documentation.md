@@ -6,15 +6,19 @@ EBS-Prod is a front-end practice project for an equipment borrowing system. The 
 
 At this stage, the browser's `localStorage` is the data store. Data is saved only in the current browser on the current device. It is not a server database, does not synchronize between people, and must not be used to protect real equipment or personal information.
 
-## Run it
+## How to User 
 
-1. Download or clone the repository.
-2. Open the repository folder in your editor.
-3. Start a local web server from the repository root (for example, VS Code Live Server).
-4. Visit `/admin/equipments/` to manage the equipment or `/user/borrow/` to view and borrow it.
-5. Use the same browser and origin for both pages so they share the same `localStorage`.
+Click: https://kuroki19-noob.github.io/EBS-Prod/login/
 
-Opening a page directly as `file://` can break the root-relative URLs used for CSS, images, and scripts.
+## Accounts
+
+## User
+Username:lccborrower
+password:lccborrower123
+
+## Admin
+Username:lccborroweradmin
+password:lccborroweradmin123
 
 ## Where to look
 
