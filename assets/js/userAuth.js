@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
           role: "../admin/dashboard",
         },
       };
+
       const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value;
       const role = document.getElementById("role").value;
@@ -58,10 +59,10 @@ const AUTH = {
 };
 
 // Who is logged in? Returns "admin", "user", or null (nobody / unknown value).
-function getRole() {
-  const role = sessionStorage.getItem(AUTH.key);
-  return role === "admin" || role === "user" ? role : null;
-}
+//function getRole() {
+  //const role = sessionStorage.getItem(AUTH.key);
+  //return role === "admin" || role === "user" ? role : null;
+//}
 
 // Call this right after a successful login.
 function startSession(role) {
