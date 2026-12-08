@@ -253,11 +253,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (currentPage.includes("user/")) {
     if (currentPage.includes("user/borrow")) {
-      greetings.textContent = "Borrow Section";
+      greetings.textContent = "Borrow";
     } else if (currentPage.includes("user/borrowed")) {
-      greetings.textContent = "Borrowed Section";
-    } else if (currentPage.includes("user/reports")) {
-      greetings.textContent = "Reports Section";
+      greetings.textContent = "Borrowed";
     }
     else {
       greetings.textContent = "User Dashboard";
@@ -267,11 +265,11 @@ document.addEventListener("DOMContentLoaded", () => {
   //Admin Pages
   else {
     if (currentPage.includes("admin/equipments")) {
-      greetings.textContent = "Equipments Section";
+      greetings.textContent = "Equipments";
     } else if (currentPage.includes("admin/inventory")) {
-      greetings.textContent = "Borrowed Section";
+      greetings.textContent = "Inventory ";
     } else if (currentPage.includes("admin/reports")) {
-      greetings.textContent = "Reports Section";
+      greetings.textContent = "Reports";
     }else if(currentPage.includes("admin/transactions")) {
       greetings.textContent = "Transactions";
     } 

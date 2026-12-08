@@ -13,16 +13,27 @@
     <main class="dashboard-wrap">
       <h1 id="greetings"></h1>
       <section aria-labelledby="borrow-return-title">
-        <h2 id="borrow-return-title"></h2>
-        <canvas id="borrowReturnChart" style="width: 600px; height:600px;"></canvas>
+        <h2 id="borrow-return-title">Borrow and Return Activity</h2>
+        <div
+          style="
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 400px;
+          "
+        >
+          <canvas id="borrowReturnChart"></canvas>
+        </div>
       </section>
 
       <script src="../../assets/js/app.js"></script>
       <script src="../../assets/js/userAuth.js"></script>
       <script src="../../assets/js/borrowed.js"></script>
-      <script src="../../https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
       <script src="../../assets/js/reports.js"></script>
-      <script>requireRole("admin");</script>
+      <script>
+        requireRole("admin");
+      </script>
     </main>
   </body>
 </html>
